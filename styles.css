@@ -1,0 +1,199 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  font-family: 'Nunito', sans-serif;
+  color: #4a4a4a;
+  overflow-x: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  position: relative;
+  /* Fondo amigable, tipo “14 entre amigos” – tonos frescos, nada romántico */
+  background: #f2f5f3;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  /* Manchas suaves: coral, menta, amarillo suave, celeste – plan amigos */
+  background:
+    radial-gradient(ellipse 70% 60% at 15% 20%, rgba(255, 180, 150, 0.2) 0%, transparent 50%),
+    radial-gradient(ellipse 60% 50% at 85% 25%, rgba(160, 210, 190, 0.22) 0%, transparent 50%),
+    radial-gradient(ellipse 50% 60% at 50% 85%, rgba(255, 220, 160, 0.18) 0%, transparent 50%),
+    radial-gradient(ellipse 55% 45% at 75% 70%, rgba(180, 210, 230, 0.15) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  /* Puntos sutiles tipo “confetti entre amigos” – círculos pequeños, colores amigables */
+  background-image: url("data:image/svg+xml,%3Csvg width='120' height='120' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='20' cy='20' r='3' fill='%23e8b4a0' opacity='0.35'/%3E%3Ccircle cx='60' cy='35' r='2.5' fill='%23a8cfb8' opacity='0.35'/%3E%3Ccircle cx='95' cy='70' r='2' fill='%23c9d8e8' opacity='0.35'/%3E%3Ccircle cx='30' cy='85' r='2.5' fill='%23ffe4b5' opacity='0.35'/%3E%3Ccircle cx='75' cy='15' r='2' fill='%23d4b8c8' opacity='0.25'/%3E%3Ccircle cx='10' cy='55' r='2' fill='%23b8d4c4' opacity='0.3'/%3E%3C/svg%3E");
+  background-size: 120px 120px;
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+/* Contenedor de partículas de fondo */
+.particles-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.particle {
+  position: absolute;
+  border-radius: 50%;
+  will-change: transform;
+}
+
+.letter-container {
+  position: relative;
+  z-index: 1;
+  max-width: 480px;
+  width: 100%;
+  will-change: transform;
+}
+
+.envelope {
+  background: linear-gradient(145deg, #ff9ebb 0%, #ffb3d9 50%, #a8e6cf 100%);
+  border-radius: 24px;
+  padding: 6px;
+  box-shadow: 0 20px 50px rgba(255, 105, 180, 0.25), 0 0 0 2px rgba(255,255,255,0.6);
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.envelope:hover {
+  transform: scale(1.03) rotate(-1deg);
+  box-shadow: 0 25px 60px rgba(255, 105, 180, 0.35);
+}
+
+.envelope.flipped {
+  pointer-events: none;
+  cursor: default;
+}
+
+.envelope-inner {
+  background: #fff;
+  border-radius: 20px;
+  padding: 2.5rem 2rem;
+  text-align: center;
+  border: 2px solid rgba(255, 182, 193, 0.5);
+}
+
+.envelope-closed .envelope-inner {
+  min-height: 220px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.envelope-closed .letter-content {
+  display: none;
+}
+
+.envelope-open .envelope-closed-content {
+  display: none;
+}
+
+.envelope-open .letter-content {
+  display: block;
+}
+
+.letter-content {
+  text-align: left;
+  opacity: 0;
+  transform: translateY(30px) scale(0.98);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.letter-content.visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.envelope-closed-content .card-icon {
+  display: inline-block;
+  width: 80px;
+  height: 60px;
+  will-change: transform;
+}
+
+.envelope-closed-content p {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #e91e8c;
+  letter-spacing: 0.02em;
+}
+
+.tap-hint {
+  font-size: 0.95rem;
+  color: #ff85b3;
+  margin-top: 0.25rem;
+  will-change: opacity;
+}
+
+.letter-content h1 {
+  font-family: 'Quicksand', sans-serif;
+  font-size: 2.2rem;
+  color: #ff6b9d;
+  margin-bottom: 0.5rem;
+  text-align: center;
+  font-weight: 600;
+}
+
+.letter-content h1 span {
+  display: inline-block;
+  will-change: transform;
+}
+
+.letter-content .date {
+  text-align: center;
+  font-size: 0.9rem;
+  color: #ff85b3;
+  margin-bottom: 1.25rem;
+  font-weight: 600;
+}
+
+.letter-content .message {
+  font-size: 1.15rem;
+  line-height: 1.85;
+  color: #555;
+  margin-bottom: 1rem;
+}
+
+.letter-content .message strong {
+  color: #ff6b9d;
+}
+
+.letter-content .signature {
+  font-family: 'Quicksand', sans-serif;
+  font-size: 1.5rem;
+  color: #ff6b9d;
+  text-align: right;
+  margin-top: 1.5rem;
+  font-weight: 600;
+}
+
+.letter-content .closing {
+  text-align: center;
+  margin-top: 1.5rem;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #c44d7a;
+}
